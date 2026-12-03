@@ -43,6 +43,7 @@ NETWORK_PLAY="No"
 SET_SETTINGS_TMP="/tmp/shader"
 OUTPUT_LOG="${LOG_DIRECTORY}/${LOG_FILE}"
 SCRIPT_NAME=$(basename "$0")
+LIBMALI_VULKAN_DRIVER=$(get_setting system.libmali.vulkan_driver)
 
 ### Export Game Guide Path
 GAME_GUIDE_PATH_CHECK="${1%.*}.txt"
@@ -257,7 +258,6 @@ case ${EMULATOR} in
       ;;
     esac
 
-
     RUNTHIS='${EMUPERF} /usr/bin/${RABIN} -L /tmp/cores/${CORE}_libretro.so --config ${RETROARCH_TEMP_CONFIG} --appendconfig ${RETROARCH_APPEND_CONFIG} "${ROMNAME}"'
 
     CONTROLLERCONFIG="${ARGUMENTS#*--controllers=*}"
@@ -460,6 +460,14 @@ if echo "${UI_SERVICE}" | grep -q "sway"; then
     swaymsg "seat * hide_cursor 0"
   fi
 fi
+
+# Libmali Vulkan driver
+${VERBOSE} && log $0 "LIBMALI_VULKAN_DRIVER=${LIBMALI_VULKAN_DRIVER}"
+MALISX2_ICD="/usr/share/malisx2/malisx2_icd.aarch64.json"
+if [ -e /dev/mali0 ] && [ -f "${MALISX2_ICD}" ] && [ "${LIBMALI_VULKAN_DRIVER}" == "malisx2" ]; then
+  export VK_DRIVER_FILES="${MALISX2_ICD}"
+fi
+${VERBOSE} && log $0 "VK_DRIVER_FILES=${VK_DRIVER_FILES}"
 
 scaling_setting() {
   get_setting "rocknix.scaling.$1" "${PLATFORM}" "${ROMNAME##*/}"
