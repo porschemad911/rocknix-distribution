@@ -277,10 +277,11 @@ esac
 # Vulkan driver: Mali-G52 builds ship malisx2, which needs the kbase driver (libmali
 # GPU driver mode). Point the loader at it for this process only, unless the
 # system driver was chosen.
-MALISX2_ICD="/usr/share/malisx2/malisx2_icd.aarch64.json"
-if [ -e /dev/mali0 ] && [ -f "${MALISX2_ICD}" ] && [ "${VKDRIVER}" != "system" ]; then
-  export VK_DRIVER_FILES="${MALISX2_ICD}"
-fi
+# MALISX2_ICD="/usr/share/malisx2/malisx2_icd.aarch64.json"
+# if [ -e /dev/mali0 ] && [ -f "${MALISX2_ICD}" ] && [ "${VKDRIVER}" != "system" ]; then
+#   export VK_DRIVER_FILES="${MALISX2_ICD}"
+# fi
+echo "VK_DRIVER_FILES=${VK_DRIVER_FILES}"
 
 rm -rf /storage/.local/share/azahar
 ln -sf ${CONF_DIR} /storage/.local/share/azahar

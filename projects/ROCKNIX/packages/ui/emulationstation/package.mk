@@ -2,10 +2,10 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="emulationstation"
-PKG_VERSION="1e0e53678031a465d867695c5631c88481ccdcd6"
-PKG_SHA256="31c66d08c25434a46c19745cc33dd361555be12a206a877d14819a66693e8f22"
+PKG_VERSION="1470c490ac27a87f0e129aecfb0c270170e5ab01"
+# PKG_SHA256="31c66d08c25434a46c19745cc33dd361555be12a206a877d14819a66693e8f22"
 PKG_LICENSE="GPL"
-PKG_SITE="https://github.com/ROCKNIX/emulationstation-next"
+PKG_SITE="https://github.com/porschemad911/rocknix-emulationstation"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="boost toolchain SDL2 freetype curl freeimage bash rapidjson SDL2_mixer fping p7zip alsa vlc drm_tool poppler pugixml noto-sans-cjk ${OPENGLES}"
 PKG_NEED_UNPACK="busybox"
